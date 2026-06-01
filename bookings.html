@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Брондалған мәліметтер - Маки Маки</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .booking-table { max-height: 70vh; overflow-y: auto; }
+        .booking-table table { width: 100%; border-collapse: collapse; }
+        .booking-table th, .booking-table td { border: 1px solid #ddd; padding: 8px; }
+        .booking-table th { background-color: #343a40; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="container-xxl bg-white p-0">
+        <!-- Navbar (copy from booking.html) -->
+        <div class="container-xxl position-relative p-0">
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 px-lg-5 py-3 py-lg-0">
+                <a href="" class="navbar-brand p-0">
+                    <h1 class="text-primary m-0"><i class="fa fa-utensils me-3"></i>Маки Маки</h1>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0 pe-4">
+                        <a href="index.html" class="nav-item nav-link">Негізгі бет</a>
+                        <a href="about.html" class="nav-item nav-link">Біз жайлы</a>
+                        <a href="service.html" class="nav-item nav-link">Қызметтер</a>
+                        <a href="menu.html" class="nav-item nav-link">Мәзір</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Қызмет таңдау</a>
+                            <div class="dropdown-menu m-0">
+                                <a href="booking.html" class="dropdown-item">Брондау</a>
+                                <a href="bookings.html" class="dropdown-item active">Брондалған мәліметтер</a>
+                                <a href="team.html" class="dropdown-item">Аспазшылар</a>
+                                <a href="testimonial.html" class="dropdown-item">Пікірлер</a>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="nav-item nav-link">Байланыс</a>
+                    </div>
+                    <a href="" class="btn btn-primary py-2 px-4">Біз сізбен біргеміз</a>
+                </div>
+            </nav>
+        </div>
+        <!-- Header -->
+        <div class="container-xxl py-5 bg-dark hero-header mb-5">
+            <div class="container text-center my-5 pt-5 pb-4">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Брондалған мәліметтер</h1>
+            </div>
+        </div>
+        <!-- Bookings Table -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="booking-table mb-4">
+                    <table id="bookingsTable">
+                        <thead>
+                            <tr>
+                                <th>Аты-жөні</th>
+                                <th>Email</th>
+                                <th>Күні мен уақыты</th>
+                                <th>Адам саны</th>
+                                <th>Арнайы сұрау</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+        <button id="view-json" class="btn btn-secondary ms-2">JSON-ді көру</button>
+        <script>
+            document.getElementById('view-json').addEventListener('click', function () {
+                const data = loadBookings();
+                const jsonStr = JSON.stringify(data, null, 2);
+                const modal = document.createElement('div');
+                modal.style.position = 'fixed';
+                modal.style.top = '0';
+                modal.style.left = '0';
+                modal.style.width = '100%';
+                modal.style.height = '100%';
+                modal.style.background = 'rgba(0,0,0,0.6)';
+                modal.style.display = 'flex';
+                modal.style.alignItems = 'center';
+                modal.style.justifyContent = 'center';
+                modal.innerHTML = `<div style="background:#fff;padding:20px;max-width:90%;max-height:90%;overflow:auto;box-shadow:0 0 10px #000;">
+                    <pre style="white-space:pre-wrap;word-wrap:break-word;">${jsonStr.replace(/</g, '&lt;')}</pre>
+                    <button id="close-modal" class="btn btn-secondary mt-2">Жабу</button>
+                </div>`;
+                document.body.appendChild(modal);
+                document.getElementById('close-modal').onclick = () => modal.remove();
+            });
+        </script>
+            </div>
+        </div>
+        <!-- Footer (reuse from other pages) -->
+        <div class="container-fluid bg-dark text-light footer pt-5 mt-5">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Компания</h4>
+                        <a class="btn btn-link" href="">Біз туралы</a>
+                        <a class="btn btn-link" href="">Байланыс</a>
+                        <a class="btn btn-link" href="">Брондау</a>
+                        <a class="btn btn-link" href="">Тосын сыйлар ұйымдастыру</a>
+                        <a class="btn btn-link" href="">Ережелер мен шарттар</a>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Бізбен хабарласыңыз</h4>
+                        <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>Түркістан қаласы С.Қожанов</p>
+                        <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+747 128 05 05</p>
+                        <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@makimaki.com</p>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Жұмыс уақыты</h4>
+                        <p class="text-light">09.00 - 23.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Load bookings from localStorage and populate table
+        function loadBookings() {
+            try {
+                return JSON.parse(localStorage.getItem('bookingData') || '[]');
+            } catch (e) {
+                console.error('Failed to parse bookings', e);
+                return [];
+            }
+        }
+        function renderTable() {
+            const tbody = document.querySelector('#bookingsTable tbody');
+            tbody.innerHTML = '';
+            const bookings = loadBookings();
+            bookings.forEach(b => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${b.name || ''}</td><td>${b.email || ''}</td><td>${b.datetime || ''}</td><td>${b.people || ''}</td><td>${b.message || ''}</td>`;
+                tbody.appendChild(tr);
+            });
+            if (!bookings.length) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td colspan="5" class="text-center">Қазіргі уақытта брондау жоқ.</td>`;
+                tbody.appendChild(tr);
+            }
+        }
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const data = loadBookings();
+            const jsonStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'bookings.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+        // Initial render
+        renderTable();
+    </script>
+</body>
+</html>
